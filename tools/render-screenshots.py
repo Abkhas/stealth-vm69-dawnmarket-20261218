@@ -29,7 +29,7 @@ def stalls(d,dense=False):
                 d.ellipse([cx+5,y+34,cx+25,y+46],fill=(150,180,190))
             d.text((x+8,y+6),kind,font=F(16),fill=INK)
 
-def cone(d,x,y,ang,length=330,half=0.36,alpha=105):
+def cone(d,x,y,ang,length=330,half=0.36,alpha=68):
     pts=[(x,y)]
     for i in range(25):
         a=ang-half+2*half*i/24; pts.append((x+length*math.cos(a),y+length*math.sin(a)))
@@ -52,7 +52,7 @@ def person(d,x,y,coat,label=None,sub=None,scale=1.0,ghost=False):
         d.line([(x+8*scale,y),(x+14*scale,y+22*scale)],fill=INK,width=int(7*scale))
         d.ellipse([x+16*scale,y-34*scale,x+34*scale,y-16*scale],fill=AMBER,outline=INK,width=2)
     if label:
-        for j,(t,sz,col) in enumerate([(label,19,INK)]+([(sub,17,(90,60,20))] if sub else [])):
+        for j,(t,sz,col) in enumerate([(label,21,INK)]+([(sub,19,(90,60,20))] if sub else [])):
             f=F(sz); w=d.textlength(t,font=f)
             yy=y+(28+j*24)*scale
             d.rounded_rectangle([x-w/2-7,yy-3,x+w/2+7,yy+sz+5],8,fill=(255,250,238,235),outline=(150,130,95))
@@ -131,7 +131,7 @@ def shot1():
     prints(d,[(70,560),(120,535),(175,515),(230,495),(285,470),(340,448),(395,425),(445,400),(490,372)],6)
     wardens_cover(d); exit_gate(d)
     person(d,635,435,None,None,None,1.35,ghost=True)
-    d.text((620,338),"THINKS: HERE ✗",font=F(21),fill=RED,anchor="ma",
+    d.text((620,334),"THINKS: HERE ✗",font=F(24),fill=RED,anchor="ma",
            stroke_width=3,stroke_fill=(242,234,216))
     for i in range(10):  # dashed memory route ghost -> MARA post
         x=492+i*20; y=330-i*7; d.ellipse([x,y,x+7,y+7],fill=(90,90,90))
@@ -141,10 +141,9 @@ def shot1():
     d.rectangle([347,430,379,458],fill=RED,outline=INK,width=2)
     d.text((363,435),"12",font=F(18),fill=(255,255,255),anchor="ma")
     ice_screen(d,385,360)
-    d.text((500,498),"NEAR MISS — prints seen, not you:",font=F(19),fill=RED,anchor="ma",
-           stroke_width=3,stroke_fill=(242,234,216))
-    d.text((500,523),"wary 76% → 18% in 6s, hose washed trail",font=F(19),fill=INK,anchor="ma",
-           stroke_width=3,stroke_fill=(242,234,216))
+    d.rounded_rectangle([268,486,732,548],12,fill=(255,250,238),outline=RED,width=4)
+    d.text((500,494),"NEAR MISS — prints seen, not you",font=F(24),fill=RED,anchor="ma")
+    d.text((500,522),"wary 76% → 18% in 6s · hose washed trail",font=F(21),fill=INK,anchor="ma")
     sign(d,24,540,["1 BANK 6 · seen 0%","keep $180"],236)
     sign(d,700,540,["2 CARRY 12 · seen 18%","$360 · caught = lose all"],300)
     strip(d); return im
